@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>html.new</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style.css" onerror="this.onerror=null;this.href='style.css'">
+</head>
+<body>
+<div class="ambient-bg" id="ambientBg" aria-label="Animated background. Click to view updates." title="Click the background to view updates"></div>
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home');return false">html<span>.new</span></a>
+  <button class="menu" id="menuBtn" aria-label="Open navigation">Menu</button>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="games">Games</button>
+    <button data-page="proxies">Proxies</button>
+    <button data-page="movies">Movies</button>
+    <button data-page="favorites">♥ Favorites</button>
+    <button data-page="chat">◉ Community chat</button>
+    <button data-page="updates">Updates</button>
+    <button data-page="account">Account</button>
+  </nav>
+</header>
+
+<main>
+  <section class="page active" id="home">
+    <div class="hero">
+      <button class="updates-cta" type="button" onclick="showPage('updates')"><span class="dot"></span> Updates <span aria-hidden="true">↗</span></button>
+      <h1>html.new</h1>
+    </div>
+    <section class="section">
+      <div class="section-head"><div><h2>Explore</h2><p>Choose a section to get started.</p></div></div>
+      <div class="grid">
+        <a class="card" href="#" onclick="showPage('games');return false"><span class="arrow">↗</span><span class="card-icon">◈</span><strong>Games</strong><small>Jump into your favourite games.</small></a>
+        <a class="card" href="#" onclick="showPage('proxies');return false"><span class="arrow">↗</span><span class="card-icon">⌘</span><strong>Proxies</strong><small>Your saved proxy and web tools.</small></a>
+        <a class="card" href="#" onclick="showPage('movies');return false"><span class="arrow">↗</span><span class="card-icon">▣</span><strong>Movies</strong><small>Keep your movie links together.</small></a>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="games">
+    <div class="page-intro"><h1>Games<span style="color:#666">.</span></h1><p>24 game websites and useful game resources.</p></div>
+    <section class="section"><div class="section-head"><div><h2>Game websites</h2><p>All 24 links from your document.</p></div></div><div class="search catalog-search"><input id="games-search" type="search" placeholder="Search games..." aria-label="Search games"></div><div class="grid" id="games-grid"></div></section>
+    <section class="section"><div class="section-head"><div><h2>Downloads & documents</h2><p>Extra game resources.</p></div></div><div class="grid" id="resources-grid"></div></section>
+  </section>
+
+  <section class="page" id="proxies">
+    <div class="page-intro"><h1>Proxies<span style="color:#666">.</span></h1><p>All proxy links from your document.</p></div>
+    <section class="section"><div class="section-head"><div><h2>Proxy websites</h2><p>12 links listed in your document.</p></div></div><div class="search catalog-search"><input id="proxies-search" type="search" placeholder="Search proxies..." aria-label="Search proxies"></div><div class="grid" id="proxies-grid"></div></section>
+  </section>
+
+  <section class="page" id="movies">
+    <div class="page-intro"><h1>Movies<span style="color:#666">.</span></h1><p>Streaming websites and all 41 movie links from your document.</p></div>
+    <section class="section"><div class="section-head"><div><h2>Movie websites & links</h2><p>Streaming platforms followed by Movie 01–41.</p></div></div><div class="search catalog-search"><input id="movies-search" type="search" placeholder="Search movies..." aria-label="Search movies"></div><div class="grid" id="movies-grid"></div></section>
+  </section>
+
+
+  <section class="page" id="favorites">
+    <div class="page-intro"><h1>Favorites<span style="color:#666">.</span></h1><p>Your saved games, proxies and movies.</p></div>
+    <section class="section"><div class="grid" id="favorites-grid"></div></section>
+  </section>
+
+  <section class="page" id="chat">
+    <div class="page-intro chat-page-intro">
+      <div class="chat-kicker"><span class="chat-kicker-dot"></span> html.new community</div>
+      <h1>Community<span class="chat-title-muted">.</span></h1>
+      <p>Find your people. Talk games, SMP and everything else.</p>
+    </div>
+    <section class="section chat-wrap">
+      <div class="chat-shell">
+        <aside class="chat-rail">
+          <div class="chat-rail-heading">CHANNELS <span>4</span></div>
+          <button class="chat-room active" type="button" data-room="general"><span class="room-hash">#</span><span><strong>general</strong><small>Everyone welcome</small></span><i></i></button>
+          <button class="chat-room" type="button" data-room="minecraft"><span class="room-hash">#</span><span><strong>minecraft</strong><small>Java, Bedrock & PvP</small></span><i></i></button>
+          <button class="chat-room" type="button" data-room="smp"><span class="room-hash">#</span><span><strong>smp-chat</strong><small>Servers and survival</small></span><i></i></button>
+          <button class="chat-room" type="button" data-room="offtopic"><span class="room-hash">#</span><span><strong>off-topic</strong><small>Anything else</small></span><i></i></button>
+          <div class="chat-rail-footer"><span class="rail-status-dot"></span><span id="chat-online-count">Checking online members…</span></div>
+        </aside>
+        <div class="chat-main">
+          <div class="chat-top">
+            <div class="chat-channel-title"><span class="channel-hash">#</span><div><strong id="chat-room-title">general</strong><small id="chat-room-description">The main community conversation</small></div></div>
+            <span class="chat-lock"><span class="lock-dot"></span> MEMBERS</span>
+          </div>
+          <div class="chat-welcome"><span class="welcome-mark">#</span><div><strong>Welcome to #<span id="chat-welcome-room">general</span></strong><p>Keep it friendly, respect everyone and never share personal information.</p></div></div>
+          <div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chat-empty">Sign in to load the community chat.</div></div>
+          <form id="chat-form" class="chat-compose">
+            <span class="compose-hash">+</span>
+            <input id="chat-input" maxlength="500" placeholder="Message #general" autocomplete="off" aria-label="Chat message" disabled>
+            <button class="primary" id="chat-send" disabled aria-label="Send message">Send <span>↗</span></button>
+          </form>
+          <p class="chat-footnote" id="chat-status">Sign in to your account to join the conversation.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="account">
+    <div class="page-intro"><h1>Account<span style="color:#666">.</span></h1><p>Create an account or sign in to track your time and games.</p></div>
+    <section class="section account-wrap">
+      <div class="account-card" id="auth-card">
+        <div class="account-heading"><span class="card-icon">◎</span><div><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Sign in to your html.new account.</p></div></div>
+        <form id="auth-form">
+          <label class="field" id="username-field">Username<input id="auth-username" type="text" minlength="3" maxlength="18" autocomplete="username" placeholder="Choose a username" required></label>
+          <label class="field" id="email-field">Email address <span class="optional-label">(optional)</span><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label class="field">Password<input id="auth-password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required></label>
+          <button class="primary auth-submit" id="auth-submit" type="submit">Sign in</button>
+        </form>
+        <p class="auth-switch" id="auth-switch">New here? <button type="button" id="switch-auth">Create an account</button></p>
+        <p class="auth-status" id="auth-status" role="status">Account service needs Firebase setup before registration and login can work.</p>
+      </div>
+      <div class="account-card profile-card" id="profile-card" hidden>
+        <div class="account-heading"><span class="card-icon">◉</span><div><h2 id="profile-name">Your account</h2><p>Signed in to html.new</p></div></div>
+        <div class="stats-grid"><div class="stat-box"><span>Time on site</span><strong id="stat-time">0 min</strong></div><div class="stat-box"><span>Games opened</span><strong id="stat-games">0</strong></div></div>
+        <div class="profile-fav"><span>Most played</span><strong id="stat-top-game">No games yet</strong></div>
+        <button class="secondary-btn" id="signout-btn" type="button">Sign out</button>
+      </div>
+    </section>
+  </section>
+
+
+    <p class="leader-note">Leaderboards only show public usernames and totals. Never use your real name or a password you use elsewhere.</p>
+  </section>
+
+  <section class="page" id="updates">
+    <div class="page-intro"><h1>Updates<span style="color:#666">.</span></h1></div>
+    <section class="section">
+      <div class="grid">
+        <article class="card"><span class="card-icon">✦</span><strong>Version 0.1</strong><small>Created: 18 December 2026</small></article>
+      </div>
+      <p class="credits-note">Made by Torin and Tymon.</p>
+    </section>
+  </section>
+
+
+
+
+</main>
+
+<footer>html.new <span style="padding:0 7px">·</span> Minimal by design.</footer>
+
+<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script.js';document.body.appendChild(fallback)"></script>
+
+<script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account.js';document.body.appendChild(fallback)"></script>
+
+</body>
+</html>
