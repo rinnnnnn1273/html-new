@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="mono">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#0a0a0a">
 <title>html.new</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style-8f36d7e6b3.css" onerror="this.onerror=null;this.href='style-8f36d7e6b3.css'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style-bc2b50ca9b.css" onerror="this.onerror=null;this.href='style-bc2b50ca9b.css'">
 </head>
 <body>
 <div class="ambient-bg" id="ambientBg" aria-hidden="true"><div class="ambient-stars"></div></div>
@@ -94,9 +94,19 @@
           <button id="tab-questions" role="tab" aria-selected="false" aria-controls="chat-room-panel" data-room="questions" tabindex="-1"><span>?</span> Questions</button>
           <button id="tab-offtopic" role="tab" aria-selected="false" aria-controls="chat-room-panel" data-room="offtopic" tabindex="-1"><span>#</span> Off-topic</button>
         </div>
+        <details class="dm-area" id="dm-area" open>
+          <summary>Direct messages</summary>
+          <label class="dm-optin"><input id="dm-enable" type="checkbox" disabled> Enable direct messages</label>
+          <form id="dm-find" class="dm-find">
+            <input id="dm-username" type="text" maxlength="19" autocomplete="off" spellcheck="false" placeholder="Username" aria-label="Exact username" disabled>
+            <button type="submit" id="dm-start" aria-label="Open direct message" disabled>Go</button>
+          </form>
+          <p id="dm-status" role="status">Sign in to use direct messages.</p>
+          <div id="dm-list" aria-label="Direct conversations"></div>
+        </details>
         </aside>
         <div id="chat-room-panel" role="tabpanel" aria-labelledby="tab-general">
-          <div class="room-header"><div><h2 id="room-title"># general</h2><p id="room-description">The main community conversation.</p></div><span class="live-label" id="chat-live-label">Signed out</span></div>
+          <div class="room-header"><div><h2 id="room-title"># general</h2><p id="room-description">The main community conversation.</p></div><div class="room-actions"><button class="dm-block" id="dm-block" type="button" hidden>Block</button><span class="live-label" id="chat-live-label">Signed out</span></div></div>
           <div id="chat-messages" class="chat-messages" role="log" aria-label="Recent messages" aria-live="polite"><div class="chat-empty"><span class="empty-icon">#</span><strong>Welcome to general</strong><span>Sign in to view and send messages.</span><button class="chat-signin" onclick="showPage('account')">Sign in ↗</button></div></div>
           <div class="compose-area">
             <form id="chat-form" class="chat-compose"><input id="chat-input" maxlength="500" placeholder="Message #general" autocomplete="off" aria-label="Chat message" disabled><button class="primary" id="chat-send" disabled>Send <span aria-hidden="true">↑</span></button></form>
@@ -188,9 +198,9 @@
 
 <footer>html.new <span style="padding:0 7px">·</span> Minimal by design.</footer>
 
-<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script-c146b21b86.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script-c146b21b86.js';document.body.appendChild(fallback)"></script>
+<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script-6f29df47f7.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script-6f29df47f7.js';document.body.appendChild(fallback)"></script>
 
-<script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account-8dda628c37.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account-8dda628c37.js';document.body.appendChild(fallback)"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account-4f1e19f45c.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account-4f1e19f45c.js';document.body.appendChild(fallback)"></script>
 
 </body>
 </html>
