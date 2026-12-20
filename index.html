@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#080808">
 <title>html.new</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style.css" onerror="this.onerror=null;this.href='style.css'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style-9c4c572555.css" onerror="this.onerror=null;this.href='style-9c4c572555.css'">
 </head>
 <body>
-<div class="ambient-bg" id="ambientBg" aria-label="Animated background. Click to view updates." title="Click the background to view updates"></div>
+<div class="ambient-bg" id="ambientBg" aria-hidden="true"><div class="ambient-stars"></div></div>
 <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="#" onclick="showPage('home');return false">html<span>.new</span></a>
@@ -23,6 +23,8 @@
     <button data-page="chat">◉ Community chat</button>
     <button data-page="updates">Updates</button>
     <button data-page="account">Account</button>
+    <button data-page="shop">Shop</button>
+    <button data-page="settings">Settings</button>
   </nav>
 </header>
 
@@ -65,34 +67,22 @@
   </section>
 
   <section class="page" id="chat">
-    <div class="page-intro chat-page-intro">
-      <div class="chat-kicker"><span class="chat-kicker-dot"></span> html.new community</div>
-      <h1>Community<span class="chat-title-muted">.</span></h1>
-      <p>Find your people. Talk games, SMP and everything else.</p>
-    </div>
+    <div class="page-intro"><h1>Community chat<span style="color:var(--accent)">.</span></h1><p>Meet the community, ask questions and join the conversation.</p></div>
     <section class="section chat-wrap">
-      <div class="chat-shell">
-        <aside class="chat-rail">
-          <div class="chat-rail-heading">CHANNELS <span>4</span></div>
-          <button class="chat-room active" type="button" data-room="general"><span class="room-hash">#</span><span><strong>general</strong><small>Everyone welcome</small></span><i></i></button>
-          <button class="chat-room" type="button" data-room="minecraft"><span class="room-hash">#</span><span><strong>minecraft</strong><small>Java, Bedrock & PvP</small></span><i></i></button>
-          <button class="chat-room" type="button" data-room="smp"><span class="room-hash">#</span><span><strong>smp-chat</strong><small>Servers and survival</small></span><i></i></button>
-          <button class="chat-room" type="button" data-room="offtopic"><span class="room-hash">#</span><span><strong>off-topic</strong><small>Anything else</small></span><i></i></button>
-          <div class="chat-rail-footer"><span class="rail-status-dot"></span><span id="chat-online-count">Checking online members…</span></div>
-        </aside>
-        <div class="chat-main">
-          <div class="chat-top">
-            <div class="chat-channel-title"><span class="channel-hash">#</span><div><strong id="chat-room-title">general</strong><small id="chat-room-description">The main community conversation</small></div></div>
-            <span class="chat-lock"><span class="lock-dot"></span> MEMBERS</span>
+      <div class="chat-panel">
+        <div class="chat-top"><div class="chat-brand"><span class="chat-mark">#</span><div><strong>html.new community</strong><small><span class="online-dot"></span><span id="chat-online-count">Sign in to see online members</span></small></div></div><span class="chat-lock">Members only</span></div>
+        <div class="channel-tabs" role="tablist" aria-label="Chat channels">
+          <button id="tab-general" role="tab" aria-selected="true" aria-controls="chat-room-panel" data-room="general"><span>#</span> General</button>
+          <button id="tab-questions" role="tab" aria-selected="false" aria-controls="chat-room-panel" data-room="questions" tabindex="-1"><span>?</span> Questions</button>
+          <button id="tab-offtopic" role="tab" aria-selected="false" aria-controls="chat-room-panel" data-room="offtopic" tabindex="-1"><span>#</span> Off-topic</button>
+        </div>
+        <div id="chat-room-panel" role="tabpanel" aria-labelledby="tab-general">
+          <div class="room-header"><div><h2 id="room-title"># general</h2><p id="room-description">The main community conversation.</p></div><span class="live-label" id="chat-live-label">Signed out</span></div>
+          <div id="chat-messages" class="chat-messages" role="log" aria-label="Recent messages" aria-live="polite"><div class="chat-empty"><span class="empty-icon">#</span><strong>Welcome to general</strong><span>Sign in to view and send messages.</span><button class="chat-signin" onclick="showPage('account')">Sign in ↗</button></div></div>
+          <div class="compose-area">
+            <form id="chat-form" class="chat-compose"><input id="chat-input" maxlength="500" placeholder="Message #general" autocomplete="off" aria-label="Chat message" disabled><button class="primary" id="chat-send" disabled>Send <span aria-hidden="true">↑</span></button></form>
+            <div class="chat-bottom"><p class="chat-footnote" id="chat-status" role="status">Sign in to your account to join the conversation.</p><span id="chat-counter">0/500</span></div><div class="chat-coin-note"><span id="chat-coin-count">Sign in to earn chat coins</span><span>1 coin / word · 250 daily</span></div>
           </div>
-          <div class="chat-welcome"><span class="welcome-mark">#</span><div><strong>Welcome to #<span id="chat-welcome-room">general</span></strong><p>Keep it friendly, respect everyone and never share personal information.</p></div></div>
-          <div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chat-empty">Sign in to load the community chat.</div></div>
-          <form id="chat-form" class="chat-compose">
-            <span class="compose-hash">+</span>
-            <input id="chat-input" maxlength="500" placeholder="Message #general" autocomplete="off" aria-label="Chat message" disabled>
-            <button class="primary" id="chat-send" disabled aria-label="Send message">Send <span>↗</span></button>
-          </form>
-          <p class="chat-footnote" id="chat-status">Sign in to your account to join the conversation.</p>
         </div>
       </div>
     </section>
@@ -113,9 +103,16 @@
         <p class="auth-status" id="auth-status" role="status">Account service needs Firebase setup before registration and login can work.</p>
       </div>
       <div class="account-card profile-card" id="profile-card" hidden>
-        <div class="account-heading"><span class="card-icon">◉</span><div><h2 id="profile-name">Your account</h2><p>Signed in to html.new</p></div></div>
-        <div class="stats-grid"><div class="stat-box"><span>Time on site</span><strong id="stat-time">0 min</strong></div><div class="stat-box"><span>Games opened</span><strong id="stat-games">0</strong></div></div>
+        <div class="account-heading"><span id="profile-avatar" aria-label="Profile avatar">Aa</span><div><h2 id="profile-name">Your account</h2><p>Signed in to html.new</p></div></div>
+        <div id="profile-tag"></div><div class="profile-wallet"><div><strong><span class="coin-symbol" style="font-size:16px">◉</span> <span id="profile-coins">—</span> coins</strong><p>Daily rewards and chat cosmetics</p></div><button class="secondary-btn" onclick="showPage('shop')">Open shop ↗</button></div><div class="stats-grid"><div class="stat-box"><span>Time on site</span><strong id="stat-time">0 min</strong></div><div class="stat-box"><span>Games opened</span><strong id="stat-games">0</strong></div></div>
         <div class="profile-fav"><span>Most played</span><strong id="stat-top-game">No games yet</strong></div>
+        <div class="avatar-editor">
+          <div class="settings-heading"><h3>Profile avatar</h3><p>Choose an icon or upload an image. Your avatar is visible to other chat members.</p></div>
+          <div class="avatar-options" id="avatar-options" role="group" aria-label="Choose your avatar"></div>
+          <div class="avatar-actions"><label class="secondary-btn avatar-upload">Upload image<input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button class="primary" id="avatar-save" type="button" disabled>Save avatar</button></div>
+          <p class="avatar-note">Use an icon or artwork instead of a photo with identifying details. New messages will show your saved avatar.</p>
+          <p id="avatar-status" role="status"></p>
+        </div>
         <button class="secondary-btn" id="signout-btn" type="button">Sign out</button>
       </div>
     </section>
@@ -123,6 +120,39 @@
 
 
     <p class="leader-note">Leaderboards only show public usernames and totals. Never use your real name or a password you use elsewhere.</p>
+  </section>
+
+  <section class="page" id="shop">
+    <div class="page-intro"><h1>Shop<span style="color:var(--accent)">.</span></h1><p>Earn coins, collect cosmetics and make your profile your own.</p></div>
+    <section class="section shop-wrap">
+      <div class="wallet-strip"><div><span class="wallet-prefix">YOUR BALANCE</span><div class="wallet-value"><span class="coin-symbol">◉</span> <strong id="shop-balance">—</strong> <small>coins</small></div></div><button type="button" class="secondary-btn" onclick="showPage('account')">Your profile ↗</button></div>
+      <div class="reward-card">
+        <div class="reward-head"><div><h2>Daily login rewards</h2><p id="reward-caption">Sign in to start your streak.</p></div><span class="streak-label" id="streak-label">0 / 7 days</span></div>
+        <div class="reward-days" id="reward-days"></div>
+        <div class="reward-bottom"><span>Claim once per UTC day. Missing a day restarts the cycle.</span><button class="primary" id="claim-reward" type="button" disabled>Claim reward</button></div>
+      </div>
+      <div class="reward-card chat-earn"><div class="reward-head"><div><h2>Chat coins</h2><p>Earn 1 coin per word in chat, up to 250 daily.</p></div><strong id="chat-earned">0 / 250</strong></div><progress id="chat-earn-progress" max="250" value="0"></progress></div>
+      <div class="shop-heading"><h2>Cosmetics</h2><div id="shop-filters" role="group" aria-label="Filter shop"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="tag" aria-pressed="false">Chat tags</button><button type="button" data-filter="decoration" aria-pressed="false">Decorations</button><button type="button" data-filter="owned" aria-pressed="false">Owned</button></div></div>
+      <p id="shop-status" role="status">Sign in to earn and spend coins.</p>
+      <div id="shop-grid" class="shop-grid"></div>
+    </section>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="page-intro"><h1>Settings<span style="color:var(--accent)">.</span></h1><p>Make html.new feel like yours.</p></div>
+    <section class="section settings-wrap">
+      <div class="settings-card">
+        <div class="settings-heading"><h2>Appearance</h2><p>Choose a colour for your entire website.</p></div>
+        <div class="theme-options" id="theme-options" role="group" aria-label="Colour theme"></div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-heading"><h2>Background</h2><p>Personalise the movement and lighting.</p></div>
+        <label class="settings-row"><span><strong>Animated background</strong><small>Slowly moving atmospheric lights and stars.</small></span><input id="motion-setting" class="settings-toggle" type="checkbox" checked></label>
+        <label class="settings-row"><span><strong>Cursor glow</strong><small>A soft light that follows your mouse.</small></span><input id="glow-setting" class="settings-toggle" type="checkbox" checked></label>
+        <label class="settings-row range-row"><span><strong>Glow intensity</strong><small id="glow-value">75%</small></span><input id="glow-intensity" type="range" min="0" max="100" value="75" aria-label="Glow intensity"></label>
+      </div>
+      <div class="settings-bottom"><span>Preferences are saved on this browser.</span><button class="secondary-btn" id="reset-appearance" type="button">Restore defaults</button></div>
+    </section>
   </section>
 
   <section class="page" id="updates">
@@ -142,9 +172,9 @@
 
 <footer>html.new <span style="padding:0 7px">·</span> Minimal by design.</footer>
 
-<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script.js';document.body.appendChild(fallback)"></script>
+<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script-012b5fb916.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script-012b5fb916.js';document.body.appendChild(fallback)"></script>
 
-<script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account.js';document.body.appendChild(fallback)"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account-8fa8ebe4cb.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account-8fa8ebe4cb.js';document.body.appendChild(fallback)"></script>
 
 </body>
 </html>
