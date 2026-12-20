@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <title>html.new</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style-0bf110562c.css" onerror="this.onerror=null;this.href='style-0bf110562c.css'">
+<link rel="stylesheet" href="./style-0bf110562c.css">
 </head>
 <body>
 <div class="ambient-bg" id="ambientBg" aria-hidden="true"><div class="ambient-stars"></div><svg xmlns="http://www.w3.org/2000/svg" class="vector-backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -151,10 +151,10 @@
           <label class="field" id="username-field">Username<input id="auth-username" type="text" minlength="3" maxlength="18" autocomplete="username" placeholder="Choose a username" required></label>
           <label class="field" id="email-field">Email address <span class="optional-label">(optional)</span><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
           <label class="field">Password<input id="auth-password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required></label>
-          <button class="primary auth-submit" id="auth-submit" type="submit">Sign in</button>
+          <button class="primary auth-submit" id="auth-submit" disabled type="submit">Sign in</button>
         </form>
-        <p class="auth-switch" id="auth-switch">New here? <button type="button" id="switch-auth">Create an account</button></p>
-        <p class="auth-status" id="auth-status" role="status">Account service needs Firebase setup before registration and login can work.</p>
+        <p class="auth-switch" id="auth-switch">New here? <button type="button" id="switch-auth" disabled>Create an account</button></p>
+        <p class="auth-status" id="auth-status" role="status">Connecting to Firebase…</p>
       </div>
       <div class="account-card profile-card" id="profile-card" hidden>
         <div class="account-heading"><span id="profile-avatar" aria-label="Profile avatar">Aa</span><div><h2 id="profile-name">Your account</h2><p>Signed in to html.new</p></div></div>
@@ -223,9 +223,24 @@
 
 <footer>html.new <span style="padding:0 7px">·</span> Minimal by design.</footer>
 
-<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script-6f29df47f7.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script-6f29df47f7.js';document.body.appendChild(fallback)"></script>
+<script src="./script-bdb69a322a.js"></script>
 
-<script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account-4f1e19f45c.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account-4f1e19f45c.js';document.body.appendChild(fallback)"></script>
+<script type="module">
+const byId = id => document.getElementById(id);
+const timer = setTimeout(() => {
+  if (byId('auth-submit').disabled) byId('auth-status').textContent = 'Still loading account services. Check your connection.';
+}, 12000);
+try {
+  await import('./account-229148918a.js');
+} catch (error) {
+  console.error('Account module failed to load', error);
+  byId('auth-submit').disabled = true;
+  byId('switch-auth').disabled = true;
+  for (const id of ['auth-status','chat-status','dm-status','shop-status']) {
+    if (byId(id)) byId(id).textContent = 'Account services could not start. Sign-in, chat and purchases are unavailable. Check your connection and reload.';
+  }
+} finally { clearTimeout(timer); }
+</script>
 
 </body>
 </html>
