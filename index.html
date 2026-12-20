@@ -6,21 +6,21 @@
 <meta name="theme-color" content="#080808">
 <title>html.new</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style-9c4c572555.css" onerror="this.onerror=null;this.href='style-9c4c572555.css'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/style-adf12a62f6.css" onerror="this.onerror=null;this.href='style-adf12a62f6.css'">
 </head>
 <body>
 <div class="ambient-bg" id="ambientBg" aria-hidden="true"><div class="ambient-stars"></div></div>
 <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="#" onclick="showPage('home');return false">html<span>.new</span></a>
-  <button class="menu" id="menuBtn" aria-label="Open navigation">Menu</button>
-  <nav class="nav" id="nav">
-    <button class="active" data-page="home">Home</button>
+  <button class="menu" id="menuBtn" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <button class="active" data-page="home" aria-current="page">Home</button>
     <button data-page="games">Games</button>
     <button data-page="proxies">Proxies</button>
     <button data-page="movies">Movies</button>
-    <button data-page="favorites">♥ Favorites</button>
-    <button data-page="chat">◉ Community chat</button>
+    <button data-page="favorites">Favorites</button>
+    <button data-page="chat">Chat</button>
     <button data-page="updates">Updates</button>
     <button data-page="account">Account</button>
     <button data-page="shop">Shop</button>
@@ -30,18 +30,34 @@
 
 <main>
   <section class="page active" id="home">
-    <div class="hero">
-      <button class="updates-cta" type="button" onclick="showPage('updates')"><span class="dot"></span> Updates <span aria-hidden="true">↗</span></button>
-      <h1>html.new</h1>
-    </div>
-    <section class="section">
-      <div class="section-head"><div><h2>Explore</h2><p>Choose a section to get started.</p></div></div>
-      <div class="grid">
-        <a class="card" href="#" onclick="showPage('games');return false"><span class="arrow">↗</span><span class="card-icon">◈</span><strong>Games</strong><small>Jump into your favourite games.</small></a>
-        <a class="card" href="#" onclick="showPage('proxies');return false"><span class="arrow">↗</span><span class="card-icon">⌘</span><strong>Proxies</strong><small>Your saved proxy and web tools.</small></a>
-        <a class="card" href="#" onclick="showPage('movies');return false"><span class="arrow">↗</span><span class="card-icon">▣</span><strong>Movies</strong><small>Keep your movie links together.</small></a>
+    <div class="home-shell">
+      <div class="hero home-hero">
+        <h1>html<span>.new</span></h1>
+        <form id="home-search-form" class="home-search" role="search">
+          <span class="home-search-icon" aria-hidden="true"></span>
+          <input id="home-search" type="search" autocomplete="off" placeholder="Search games, movies &amp; resources" aria-label="Search games, movies and resources">
+          <button type="submit" class="home-search-submit" aria-label="Show search results">Search</button>
+        </form>
+        <section id="home-results" class="home-results" aria-label="Search results" hidden>
+          <div class="home-results-head">
+            <h2 id="home-result-status" tabindex="-1" aria-live="polite"></h2>
+            <button id="home-search-clear" type="button">Clear</button>
+          </div>
+          <div id="home-result-list"></div>
+        </section>
       </div>
-    </section>
+      <nav class="home-shortcuts" aria-label="Quick access">
+        <button data-home-page="games" type="button"><span class="shortcut-icon" aria-hidden="true">◈</span><span>Games</span></button>
+        <button data-home-page="movies" type="button"><span class="shortcut-icon" aria-hidden="true">▣</span><span>Movies</span></button>
+        <button data-home-page="chat" type="button"><span class="shortcut-icon" aria-hidden="true">#</span><span>Chat</span></button>
+        <button data-home-page="favorites" type="button"><span class="shortcut-icon" aria-hidden="true">♥</span><span>Favorites</span></button>
+        <button data-home-page="proxies" type="button"><span class="shortcut-icon" aria-hidden="true">⌘</span><span>Proxies</span></button>
+        <button data-home-page="shop" type="button"><span class="shortcut-icon" aria-hidden="true">◉</span><span>Shop</span></button>
+        <button data-home-page="account" type="button"><span class="shortcut-icon" aria-hidden="true">◎</span><span>Account</span></button>
+        <button data-home-page="settings" type="button"><span class="shortcut-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+      </nav>
+      <button class="updates-cta home-updates" type="button" onclick="showPage('updates')"><span class="dot"></span> What's new <span aria-hidden="true">↗</span></button>
+    </div>
   </section>
 
   <section class="page" id="games">
@@ -70,12 +86,15 @@
     <div class="page-intro"><h1>Community chat<span style="color:var(--accent)">.</span></h1><p>Meet the community, ask questions and join the conversation.</p></div>
     <section class="section chat-wrap">
       <div class="chat-panel">
+        <aside class="chat-sidebar" aria-label="Community channels">
         <div class="chat-top"><div class="chat-brand"><span class="chat-mark">#</span><div><strong>html.new community</strong><small><span class="online-dot"></span><span id="chat-online-count">Sign in to see online members</span></small></div></div><span class="chat-lock">Members only</span></div>
+        <h2 class="chat-channel-heading">Channels</h2>
         <div class="channel-tabs" role="tablist" aria-label="Chat channels">
           <button id="tab-general" role="tab" aria-selected="true" aria-controls="chat-room-panel" data-room="general"><span>#</span> General</button>
           <button id="tab-questions" role="tab" aria-selected="false" aria-controls="chat-room-panel" data-room="questions" tabindex="-1"><span>?</span> Questions</button>
           <button id="tab-offtopic" role="tab" aria-selected="false" aria-controls="chat-room-panel" data-room="offtopic" tabindex="-1"><span>#</span> Off-topic</button>
         </div>
+        </aside>
         <div id="chat-room-panel" role="tabpanel" aria-labelledby="tab-general">
           <div class="room-header"><div><h2 id="room-title"># general</h2><p id="room-description">The main community conversation.</p></div><span class="live-label" id="chat-live-label">Signed out</span></div>
           <div id="chat-messages" class="chat-messages" role="log" aria-label="Recent messages" aria-live="polite"><div class="chat-empty"><span class="empty-icon">#</span><strong>Welcome to general</strong><span>Sign in to view and send messages.</span><button class="chat-signin" onclick="showPage('account')">Sign in ↗</button></div></div>
@@ -118,9 +137,6 @@
     </section>
   </section>
 
-
-    <p class="leader-note">Leaderboards only show public usernames and totals. Never use your real name or a password you use elsewhere.</p>
-  </section>
 
   <section class="page" id="shop">
     <div class="page-intro"><h1>Shop<span style="color:var(--accent)">.</span></h1><p>Earn coins, collect cosmetics and make your profile your own.</p></div>
@@ -172,7 +188,7 @@
 
 <footer>html.new <span style="padding:0 7px">·</span> Minimal by design.</footer>
 
-<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script-012b5fb916.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script-012b5fb916.js';document.body.appendChild(fallback)"></script>
+<script src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/script-c146b21b86.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='script-c146b21b86.js';document.body.appendChild(fallback)"></script>
 
 <script type="module" src="https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/account-8fa8ebe4cb.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.type='module';fallback.src='account-8fa8ebe4cb.js';document.body.appendChild(fallback)"></script>
 
