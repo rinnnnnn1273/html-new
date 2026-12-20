@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">html.new</title>
+  <desc id="desc">Select Open html.new to visit the website.</desc>
+  <defs>
+    <radialGradient id="back" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#1b2d24"/>
+      <stop offset="1" stop-color="#080a09"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#back)"/>
+  <circle cx="480" cy="240" r="280" fill="none" stroke="#ffffff" stroke-opacity=".045"/>
+  <circle cx="480" cy="240" r="220" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+  <text x="480" y="237" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-4">html<tspan fill="#91c5a6">.new</tspan></text>
+  <a href="https://rinnnnnn1273.github.io/html-new/" xlink:href="https://rinnnnnn1273.github.io/html-new/" target="_self">
+    <rect x="350" y="276" width="260" height="64" rx="18" fill="#e5f3ea"/>
+    <text x="480" y="317" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17251c">Open html.new &#8599;</text>
+  </a>
+</svg>
