@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <title>html.new</title>
+  <desc>html.new embedded from its original HTTPS website. Use Open directly if your browser blocks embedded sign-in.</desc>
+  <rect width="100%" height="100%" fill="#080a09"/>
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;margin:0;display:flex;flex-direction:column;background:#080a09;color:#eeeeee;font-family:Arial,Helvetica,sans-serif;overflow:hidden">
+      <div style="box-sizing:border-box;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;border-bottom:1px solid #292e2a;background:#101411">
+        <span style="font-weight:700;letter-spacing:-.2px">html.new</span>
+        <a href="https://rinnnnnn1273.github.io/html-new/" target="_top" style="color:#bbd9c5;text-decoration:none">Open directly &#8599;</a>
+      </div>
+      <iframe xmlns="http://www.w3.org/1999/xhtml" title="html.new website" src="https://rinnnnnn1273.github.io/html-new/" style="display:block;border:0;width:100%;min-height:0;flex:1 1 0%;background:#080a09" referrerpolicy="strict-origin-when-cross-origin">
+        Your browser cannot display the embedded site. Use Open directly above.
+      </iframe>
+    </div>
+  </foreignObject>
+</svg>
