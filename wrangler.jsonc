@@ -1,8 +1,9 @@
 {
-  "name": "html-new",
-  "compatibility_date": "2026-12-20",
+  "name": "html-new-search",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
   "workers_dev": true,
-  "assets": {
-    "directory": "."
-  }
+  "ratelimits": [
+   {"name":"SEARCH_LIMIT","namespace_id":"53127","simple":{"limit":12,"period":60}}
+  ]
 }
