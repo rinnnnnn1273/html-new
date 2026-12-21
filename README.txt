@@ -1,4 +1,5 @@
 html.new with Brave Search
+The split icon beside Full view opens a second pane with its own tabs. Star a search or URL to bookmark it on this device. The sidebar button shows bookmarks and recent addresses in the current tab. Wikipedia articles open in reading view when their text is available. Bookmarks are stored in this browser on the hosting origin. Avoid saving private links.
 
 Quick start
 Upload just brave.svg to the root of the main branch of rinnnnnn1273/html-new. Once published, open https://cdn.jsdelivr.net/gh/rinnnnnn1273/html-new@main/brave.svg#/browser
